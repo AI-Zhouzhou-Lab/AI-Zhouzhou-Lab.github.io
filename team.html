@@ -11,7 +11,6 @@
         a { color: #1a73e8; text-decoration: none; }
         a:hover { text-decoration: underline; }
 
-        /* 导航栏 (适配更多按钮) */
         header { background-color: #ffffff; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
         .nav-container { max-width: 1200px; margin: 0 auto; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
         .logo { font-size: 1.3em; font-weight: 700; color: #222; display: flex; align-items: center; }
@@ -19,35 +18,45 @@
         nav a { color: #333; font-size: 0.95em; font-weight: 500; transition: color 0.2s; }
         nav a:hover, nav a.active { color: #c8232c; text-decoration: none; }
 
-        /* 主容器 */
         .main-container { max-width: 1000px; margin: 50px auto; padding: 0 30px; }
-
-        /* 页面大标题带红条 */
         .page-title { font-size: 48px; font-weight: 700; color: #222; border-left: 8px solid #e5231b; padding-left: 15px; margin-bottom: 50px; line-height: 1.2; }
 
-        /* 成员分类板块 */
         .team-section { margin-bottom: 60px; }
-        
-        /* 分类标题（图标 + 标题 + 红色底边） */
         .section-header { display: flex; align-items: center; border-bottom: 2px solid #e5231b; padding-bottom: 10px; margin-bottom: 30px; }
         .section-header i { color: #e5231b; font-size: 1.5em; margin-right: 15px; }
         .section-header h2 { font-size: 1.8em; font-weight: 700; color: #222; margin-right: 15px; }
         .section-header span { font-size: 1.2em; color: #777; }
 
-        /* 成员卡片：左图右文 */
-        .member-item { display: flex; gap: 30px; margin-bottom: 50px; }
-        .member-photo { flex: 0 0 200px; height: 250px; border-radius: 8px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        .member-info { flex: 1; }
-        .member-name { font-size: 1.8em; font-weight: 400; color: #555; margin-bottom: 15px; }
-        .member-desc { color: #555; font-size: 1.05em; line-height: 1.8; text-align: justify; }
+        /* 成员卡片布局（支持左右两栏，左侧放照片和联系方式） */
+        .member-item { display: flex; gap: 40px; margin-bottom: 50px; align-items: flex-start;}
+        
+        /* 左侧边栏：照片 + 联系方式 */
+        .member-sidebar { flex: 0 0 220px; display: flex; flex-direction: column; }
+        .member-photo { width: 100%; border-radius: 8px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        
+        /* 联系方式样式 */
+        .sidebar-info { list-style: none; background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+        .sidebar-info li { margin-bottom: 12px; font-size: 0.9em; color: #555; display: flex; align-items: center; line-height: 1.5; }
+        .sidebar-info li:last-child { margin-bottom: 0; }
+        .sidebar-info .icon { width: 25px; margin-right: 10px; font-size: 1.1em; color: #222; text-align: center; flex-shrink: 0;}
+        .sidebar-info a { color: #555; }
+        .sidebar-info a:hover { color: #1a73e8; text-decoration: none; }
+
+        /* 右侧内容 */
+        .member-info { flex: 1; min-width: 0; }
+        .member-name { font-size: 1.6em; font-weight: 600; color: #333; margin-bottom: 15px; }
+        .member-desc { color: #555; font-size: 1.05em; line-height: 1.9; text-align: justify; }
+        
+        .member-desc p { margin-bottom: 10px; }
+        .member-desc ul { margin-bottom: 15px; padding-left: 20px; list-style-type: disc; }
 
         /* 移动端适配 */
         @media (max-width: 900px) {
             .nav-container { flex-direction: column; padding: 15px; gap: 15px; }
             nav ul { flex-wrap: wrap; justify-content: center; gap: 15px; }
-            .member-item { flex-direction: column; gap: 20px; align-items: center; }
-            .member-photo { width: 200px; }
-            .member-info { text-align: center; }
+            .member-item { flex-direction: column; align-items: center; gap: 20px;}
+            .member-sidebar { flex: auto; width: 100%; max-width: 250px; }
+            .member-info { text-align: center; width: 100%; }
             .member-desc { text-align: left; }
             .page-title { font-size: 36px; }
         }
@@ -76,27 +85,45 @@
     <div class="main-container">
         <h1 class="page-title">Team</h1>
 
-        <!-- ================= 教师团队 ================= -->
         <div class="team-section">
             <div class="section-header">
                 <i class="fas fa-graduation-cap"></i>
                 <h2>Faculty</h2>
                 <span>members</span>
             </div>
+            
             <div class="member-item">
-                <img src="zheng.jpg" alt="Zhouzhou Zheng" class="member-photo">
+                <!-- 左侧：照片与联系方式 -->
+                <div class="member-sidebar">
+                    <img src="zheng.jpg" alt="Zhouzhou Zheng" class="member-photo">
+                    <ul class="sidebar-info">
+                        <li><span class="icon"><i class="fa-brands fa-google"></i></span> <a href="https://scholar.google.com/citations?user=hQRJr38AAAAJ&hl=en" target="_blank">Google Scholar</a></li>
+                        <li><span class="icon"><i class="fa-brands fa-orcid"></i></span> <a href="https://orcid.org/0000-0002-0822-1436" target="_blank">ORCID</a></li>
+                        <li><span class="icon"><i class="fa-solid fa-envelope"></i></span> <a href="mailto:zhengzz@hunau.edu.cn">zhengzz@hunau.edu.cn</a></li>
+                        <li><span class="icon"><i class="fa-solid fa-location-dot"></i></span> College of Mechanical and Electrical Engineering, Hunan Agricultural University, Changsha, China</li>
+                    </ul>
+                </div>
+
+                <!-- 右侧：个人简介 -->
                 <div class="member-info">
-                    <h3 class="member-name">Zhouzhou Zheng (郑洲洲)</h3>
-                    <div class="member-desc">
-                        Zhouzhou Zheng is a Lecturer and Master's Supervisor at the College of Mechanical and Electrical Engineering, Hunan Agricultural University. He received his Ph.D. in Agricultural Mechanization Engineering from Northwest A&F University in June 2025. From 2023 to 2024, he was a joint Ph.D. student at McGill University in Canada, funded by the China Scholarship Council (CSC).
-                        <br><br>
-                        His research focuses on orchard harvesting robots, orchard information perception technology, and fruit tree phenotyping. He has published over 10 SCI papers as the first author in top journals such as <em>Computers and Electronics in Agriculture</em> and <em>Expert Systems with Applications</em>, including 6 papers in JCR Q1 with a cumulative impact factor of 87.1.
+                    <h3 class="member-name">Zhouzhou Zheng, Ph.D.</h3>
+                    <div class="member-desc" style="text-align: left;">
+                        <p style="margin-bottom: 5px;">Master's Supervisor</p>
+                        <p style="margin-bottom: 15px;">Department of Agricultural Engineering, Hunan Agricultural University</p>
+
+                        <p style="margin-bottom: 15px;">Zhouzhou Zheng, Ph.D., is a Master's Supervisor and a member of the Chinese Society for Agricultural Machinery (CSAM) and the Chinese Society of Agricultural Engineering (CSAE). His research focuses on orchard harvesting robots, orchard information perception technology, and fruit tree phenotyping. He has led or participated in 7 projects, including the National Natural Science Foundation of China (NSFC) and provincial youth funds.</p>
+                        
+                        <ul style="margin-bottom: 15px; padding-left: 20px; list-style-type: disc;">
+                            <li><strong>Academic Appointments:</strong> Youth Editorial Board Member for <em>Plant Phenomics</em> (CAS Q1), Guest Editor for <em>Agronomy</em> (CAS Q2) and <em>Sustainability</em> (CAS Q3).</li>
+                            <li><strong>Reviewer:</strong> Serves as a reviewer for over ten CAS Q1 SCI journals including COMPAG/BE/AIA/IPA/PP/ESWA/EAAI/TIM/TCSVT/KBS, as well as the <em>Transactions of the Chinese Society for Agricultural Machinery</em>.</li>
+                        </ul>
+                        
+                        <p style="margin-bottom: 15px;">As the first author, he has published over 10 SCI papers in journals such as COMPAG, BE, ESWA, TIM, and the <em>Transactions of the CSAM</em>, including 6 CAS Q1 papers with a cumulative impact factor of 87.1, over 1000 citations, and an H-index of 20.</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- ================= 博士研究生 ================= -->
         <div class="team-section">
             <div class="section-header">
                 <i class="fas fa-user-graduate"></i>
@@ -104,7 +131,9 @@
                 <span>students</span>
             </div>
             <div class="member-item">
-                <img src="Fujiahui.jpg" alt="Jiahui Fu" class="member-photo">
+                <div class="member-sidebar">
+                    <img src="Fujiahui.jpg" alt="Jiahui Fu" class="member-photo">
+                </div>
                 <div class="member-info">
                     <h3 class="member-name">Jiahui Fu</h3>
                     <div class="member-desc">
@@ -114,7 +143,6 @@
             </div>
         </div>
 
-        <!-- ================= 硕士研究生 ================= -->
         <div class="team-section">
             <div class="section-header">
                 <i class="fas fa-user-friends"></i>
@@ -122,9 +150,8 @@
                 <span>students</span>
             </div>
             
-            <!-- 1. Zhengbin -->
             <div class="member-item">
-                <img src="Zhengbin.jpg" alt="Bin Zheng" class="member-photo">
+                <div class="member-sidebar"><img src="Zhengbin.jpg" alt="Bin Zheng" class="member-photo"></div>
                 <div class="member-info">
                     <h3 class="member-name">Bin Zheng</h3>
                     <div class="member-desc">
@@ -133,9 +160,8 @@
                 </div>
             </div>
 
-            <!-- 2. Chenbiao -->
             <div class="member-item">
-                <img src="Chenbiao.jpg" alt="Biao Chen" class="member-photo">
+                <div class="member-sidebar"><img src="Chenbiao.jpg" alt="Biao Chen" class="member-photo"></div>
                 <div class="member-info">
                     <h3 class="member-name">Biao Chen</h3>
                     <div class="member-desc">
@@ -144,9 +170,8 @@
                 </div>
             </div>
 
-            <!-- 3. Wuyujie -->
             <div class="member-item">
-                <img src="Wuyujie.jpg" alt="Yujie Wu" class="member-photo">
+                <div class="member-sidebar"><img src="Wuyujie.jpg" alt="Yujie Wu" class="member-photo"></div>
                 <div class="member-info">
                     <h3 class="member-name">Yujie Wu</h3>
                     <div class="member-desc">
@@ -155,29 +180,28 @@
                 </div>
             </div>
 
-            <!-- 4. Tianwenbiao -->
             <div class="member-item">
-                <img src="Tianwenbiao.jpg" alt="Wenbiao Tian" class="member-photo">
+                <div class="member-sidebar"><img src="Tianwenbiao.jpg" alt="Wenbiao Tian" class="member-photo"></div>
                 <div class="member-info">
                     <h3 class="member-name">Wenbiao Tian</h3>
                     <div class="member-desc">
                         Wenbiao Tian received his Bachelor's degree in Agricultural Mechanization and Automation from Hunan Agricultural University and is currently a Master's student in Agricultural Engineering and Information Technology at the same university. His current research focuses on the intelligentization of agricultural equipment, specifically the system integration of embedded software and hardware with visual recognition and parameter perception technologies. He is dedicated to integrating his agricultural mechanization engineering background with embedded system development to overcome field illumination variations and machine vibration interference, thereby achieving intelligent operation and efficiency improvement from visual recognition and parameter perception to the execution end.
+                    </div>
                 </div>
             </div>
 
-            <!-- 5. Zhoujunjie -->
             <div class="member-item">
-                <img src="Zhoujunjie.jpg" alt="Junjie Zhou" class="member-photo">
+                <div class="member-sidebar"><img src="Zhoujunjie.jpg" alt="Junjie Zhou" class="member-photo"></div>
                 <div class="member-info">
                     <h3 class="member-name">Junjie Zhou</h3>
                     <div class="member-desc">
                          Junjie Zhou received his Bachelor's degree in Agricultural Mechanization and Automation from Hunan Agricultural University. He is currently a Master's student in Mechanical Engineering at the same university. His current research mainly focuses on Camellia oleifera fruit vibration harvesting equipment, specifically the design of harvesting mechanisms based on mechanical vibration principles. He is dedicated to integrating his mechanical design engineering background with field harvesting requirements to overcome the challenges of difficult detachment and high damage rates in Camellia oleifera harvesting, achieving efficient and low-damage mechanized harvesting.
+                    </div>
                 </div>
             </div>
 
-            <!-- 6. Liujunyu -->
             <div class="member-item">
-                <img src="Liujunyu.jpg" alt="Junyu Liu" class="member-photo">
+                <div class="member-sidebar"><img src="Liujunyu.jpg" alt="Junyu Liu" class="member-photo"></div>
                 <div class="member-info">
                     <h3 class="member-name">Junyu Liu</h3>
                     <div class="member-desc">
@@ -188,7 +212,6 @@
 
         </div>
 
-        <!-- ================= 本科生 ================= -->
         <div class="team-section">
             <div class="section-header">
                 <i class="fas fa-book-open-reader"></i>
@@ -196,9 +219,8 @@
                 <span>students</span>
             </div>
             
-            <!-- 1. Lijiachen -->
             <div class="member-item">
-                <img src="Lijiachen.jpg" alt="Jiachen Li" class="member-photo">
+                <div class="member-sidebar"><img src="Lijiachen.jpg" alt="Jiachen Li" class="member-photo"></div>
                 <div class="member-info">
                     <h3 class="member-name">Jiachen Li</h3>
                     <div class="member-desc">
@@ -207,9 +229,8 @@
                 </div>
             </div>
 
-            <!-- 2. Hujing -->
             <div class="member-item">
-                <img src="Hujing.jpg" alt="Jing Hu" class="member-photo">
+                <div class="member-sidebar"><img src="Hujing.jpg" alt="Jing Hu" class="member-photo"></div>
                 <div class="member-info">
                     <h3 class="member-name">Jing Hu</h3>
                     <div class="member-desc">
@@ -217,9 +238,8 @@
                 </div>
             </div>
 
-            <!-- 3. Zhangfang -->
             <div class="member-item">
-                <img src="Zhangfang.jpg" alt="Fang Zhang" class="member-photo">
+                <div class="member-sidebar"><img src="Zhangfang.jpg" alt="Fang Zhang" class="member-photo"></div>
                 <div class="member-info">
                     <h3 class="member-name">Fang Zhang</h3>
                     <div class="member-desc">
