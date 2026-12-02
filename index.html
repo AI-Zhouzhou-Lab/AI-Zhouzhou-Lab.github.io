@@ -32,30 +32,43 @@
         .lab-intro-text { font-size: 1.1em; color: #444; line-height: 2.1; text-align: justify; }
         .lab-intro-text p { margin-bottom: 15px; text-indent: 2em; }
 
-        /* ======= 通用滑动容器样式 ======= */
+        /* 单张居中大图样式 */
+        .single-photo-container {
+            margin-top: 35px;
+            text-align: center;
+        }
+        .single-photo {
+            width: 100%;
+            max-width: 800px; /* 控制最大宽度，使其居中且放大 */
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+
+        /* ======= 视频滑动容器样式 ======= */
         .photo-scroll-container { 
             display: flex; 
             overflow-x: auto; 
             gap: 15px; 
             padding-bottom: 10px; 
             scroll-behavior: smooth; 
-            scrollbar-width: none; /* 隐藏滚动条 */
+            scrollbar-width: none; 
             -ms-overflow-style: none;
         }
         .photo-scroll-container::-webkit-scrollbar { display: none; }
         
-        /* 统一设置图片和视频的尺寸，防止塌陷 */
-        .photo-scroll-item { 
+        .video-scroll-item { 
             flex: 0 0 auto; 
-            width: 400px;      /* 固定宽度 */
-            height: 250px;     /* 固定高度 */
+            width: 400px;      
+            height: 250px;     
             border-radius: 6px; 
             object-fit: cover; 
             box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
-            background-color: #eaeaea; /* 占位背景色 */
+            background-color: #eaeaea; 
             transition: transform 0.2s;
         }
-        .photo-scroll-item:hover { transform: scale(1.02); }
+        .video-scroll-item:hover { transform: scale(1.02); }
         
         .scroll-hint { 
             text-align: center; 
@@ -90,7 +103,7 @@
             .card-section { padding: 30px 20px; }
             .section-title { font-size: 1.5em; margin-bottom: 25px; }
             .lab-intro-text { font-size: 1.05em; }
-            .photo-scroll-item { width: 280px; height: 180px; } /* 手机端缩小卡片尺寸 */
+            .video-scroll-item { width: 280px; height: 180px; }
             .scholarship-row { flex-direction: column; gap: 5px; }
             .scholarship-degree { flex: none; white-space: normal; }
         }
@@ -118,7 +131,7 @@
 
     <div class="main-container">
         
-        <!-- 1. 实验室简介 (包含文字、单张照片、视频墙) -->
+        <!-- 1. 实验室简介 -->
         <div class="card-section">
             <h1 class="section-title">Lab Overview</h1>
             <div class="lab-intro-text">
@@ -127,20 +140,18 @@
                 <p>The lab currently has a research echelon comprising 1 Ph.D. student and 6 Master's students, forming an innovative team with a reasonable echelon and interdisciplinary background. The team has undertaken multiple research projects, including those funded by the National Natural Science Foundation of China and the Hunan Provincial Natural Science Foundation, and has published a series of research results in high-level journals such as <em>Computers and Electronics in Agriculture</em>. The lab is dedicated to providing original technology and equipment solutions for the mechanized harvesting of characteristic forest fruits like Camellia oleifera in southern China.</p>
             </div>
 
-            <!-- 照片墙滑动 (只有一张合影) -->
-            <div class="photo-gallery" style="margin-top: 30px;">
-                <div class="photo-scroll-container">
-                    <img src="team.jpg" alt="Team Photo" class="photo-scroll-item">
-                </div>
+            <!-- 团队照片居中展示 -->
+            <div class="single-photo-container">
+                <img src="team.jpg" alt="Team Photo" class="single-photo">
             </div>
 
             <!-- 视频墙滑动 -->
-            <div class="photo-gallery" style="margin-top: 30px; border-top: 1px dashed #eee; padding-top: 25px;">
+            <div class="photo-gallery" style="margin-top: 40px; border-top: 1px dashed #eee; padding-top: 25px;">
                 <div class="photo-scroll-container">
-                    <video src="lab_video1.mp4" class="photo-scroll-item" controls muted playsinline autoplay loop></video>
-                    <video src="lab_video2.mp4" class="photo-scroll-item" controls muted playsinline></video>
-                    <video src="lab_video3.mp4" class="photo-scroll-item" controls muted playsinline></video>
-                    <video src="lab_video4.mp4" class="photo-scroll-item" controls muted playsinline></video>
+                    <video src="lab_video1.mp4" class="video-scroll-item" controls muted playsinline autoplay loop></video>
+                    <video src="lab_video2.mp4" class="video-scroll-item" controls muted playsinline></video>
+                    <video src="lab_video3.mp4" class="video-scroll-item" controls muted playsinline></video>
+                    <video src="lab_video4.mp4" class="video-scroll-item" controls muted playsinline></video>
                 </div>
                 <div class="scroll-hint">
                     <i class="fas fa-arrows-alt-h"></i> Scroll horizontally to see more videos
